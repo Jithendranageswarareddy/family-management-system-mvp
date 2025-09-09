@@ -1,0 +1,15 @@
+const express = require('express')
+const cors = require('cors')
+const morgan = require('morgan')
+const app = express()
+app.use(cors({ origin: 'http://localhost:3000' }))
+app.use(morgan('dev'))
+app.get('/', (req, res) => {
+  res.send('Server is running')
+})
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'OK' })
+})
+const errorHandler = require('./middlewares/errorHandler')
+app.use(errorHandler)
+app.listen(3000)
